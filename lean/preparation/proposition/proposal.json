@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(A_q)_{q\\ge1}$ and $(A'_q)_{q\\ge1}$ be asymptotically strictly decreasing sequences of sets of integers.",
+      "id": "integer-families",
+      "lean_fragment": "∀ (A A' : ℕ+ → Set ℤ) (s t : ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a set $B\\subseteq\\mathbb Z$ and a positive integer $h$, write $hB$ for the set of sums of exactly $h$ elements of $B$, with repetitions allowed.",
+      "id": "exact-sumsets",
+      "lean_fragment": "h • (⋂ q, A q) = ⋂ q, h • A q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H(B_q)=\\left\\{h\\in\\mathbb Z_{>0}:h\\left(\\bigcap_{q\\ge1}B_q\\right)=\\bigcap_{q\\ge1}hB_q\\right\\}.",
+      "id": "sum-intersection-set",
+      "lean_fragment": "{h : ℕ | 0 < h ∧ h • (⋂ q, A q) = ⋂ q, h • A q}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sequence $(B_q)_{q\\ge1}$ is asymptotically strictly decreasing if $B_{q+1}\\subseteq B_q$ for every $q\\ge1$, and $B_{q+1}\\subsetneq B_q$ for infinitely many $q$. Both sequences satisfy this condition.",
+      "id": "asymptotic-strict-decrease",
+      "lean_fragment": "(∀ q : ℕ+, A (q + 1) ⊆ A q) ∧ {q : ℕ+ | A q ≠ A (q + 1)}.Infinite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose there exist integers $s,t$ with $s\\notin\\{0,1,-1\\}$ such that\n$$\nA'_q=\\{sa+t:a\\in A_q\\}\n$$\nfor every positive integer $q$.",
+      "id": "uniform-affine-image",
+      "lean_fragment": "(∀ q, A' q = (fun a => s * a + t) '' A q) → s ∉ ({0, 1, -1} : Set ℤ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer $q$. Must $H(A_q)=H(A'_q)$?",
+      "id": "affirmative-equality",
+      "lean_fragment": "nathansonSumIntersectionSet A = nathansonSumIntersectionSet A'",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bbb79c0e272f9ea5d5c033cae5afaf941c9da423",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the source question as equality of the two complete sum intersection sets for positive-index, asymptotically strictly decreasing sequences of integer sets related by one affine map.",
+      "credit": "Melvyn B. Nathanson defines the spectrum, proves the unit-multiplier result in Theorem 15, and asks Problem 12. The affirmative answer is proved by TrureTuring's NathansonProblem12AffineInvariance.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "Problem 12 asks whether an affine map with a nonunit integer multiplier preserves the positive lengths at which taking a sumset commutes with a sequence intersection. The preceding theorem covers the unit case.",
+      "statement": "For a set $B\\subseteq\\mathbb Z$ and a positive integer $h$, write $hB$ for the set of sums of exactly $h$ elements of $B$, with repetitions allowed. For a sequence $(B_q)_{q\\ge 1}$ of sets of integers, its sum intersection set is\n$$\nH(B_q)=\\left\\{h\\in\\mathbb Z_{>0}:h\\left(\\bigcap_{q\\ge1}B_q\\right)=\\bigcap_{q\\ge1}hB_q\\right\\}.\n$$\n\nLet $(A_q)_{q\\ge1}$ and $(A'_q)_{q\\ge1}$ be asymptotically strictly decreasing sequences of sets of integers. Suppose there exist integers $s,t$ with $s\\notin\\{0,1,-1\\}$ such that\n$$\nA'_q=\\{sa+t:a\\in A_q\\}\n$$\nfor every positive integer $q$. Must $H(A_q)=H(A'_q)$?",
+      "title": "Nathanson’s Problem 12 on affine invariance of sum intersection sets"
+    },
+    "zh": {
+      "contribution": "Lean 将原题写成两个完整和集交集谱的等式。两列均以正整数为下标且渐近严格递减，所有项共用一对整数仿射参数。",
+      "credit": "Melvyn B. Nathanson 定义和集交集谱，在定理 15 证明单位乘子的情形，并提出第 12 题。题目的肯定解答来自固定提交 837f9c718ae0607cf45876459311ba4677717d22 的 TrureTuring 声明 NathansonProblem12AffineInvariance.result。",
+      "motivation": "第 12 题询问，在整数集合序列上逐项施加带有非单位整数乘子的仿射变换后，和集运算与序列交集可交换的正整数长度是否不变。",
+      "statement": "设 $B\\subseteq\\mathbb Z$，$h$ 为正整数。用 $hB$ 表示恰好取 $B$ 中 $h$ 个元素相加所得的和集，允许重复取同一元素。对整数集合序列 $(B_q)_{q\\ge1}$，定义其和集交集谱为\n$$\nH(B_q)=\\left\\{h\\in\\mathbb Z_{>0}:h\\left(\\bigcap_{q\\ge1}B_q\\right)=\\bigcap_{q\\ge1}hB_q\\right\\}.\n$$\n\n设 $(A_q)_{q\\ge1}$ 和 $(A'_q)_{q\\ge1}$ 都是渐近严格递减的整数集合序列。若存在整数 $s,t$，满足 $s\\notin\\{0,1,-1\\}$，且对每个正整数 $q$ 都有\n$$\nA'_q=\\{sa+t:a\\in A_q\\},\n$$\n是否必有 $H(A_q)=H(A'_q)$？",
+      "title": "Nathanson 关于和集交集谱仿射不变性的第 12 题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-085052-F110-NathansonProblem12AffineInvariance",
+  "review_scope": {
+    "boundary_cases": "Positive indexing begins at one, positive lengths omit zero, and length one is always in the spectrum. Both empty and nonempty common intersections are covered. Both signs of multiplier are admitted subject to the three exclusions.",
+    "correspondence": {
+      "conclusion": "The complete sum intersection sets H(A_q) and H(A′_q) coincide, which answers the yes-or-no question affirmatively.",
+      "correspondence": "Positive indices use ℕ+ and the positive spectrum uses Set ℕ guarded by 0 < h. The two parts of strict decrease use adjacent inclusion and infinitely many unequal steps. The universal witness-pair formulation is equivalent to the source implication from existence of one pair.",
+      "definitions": "The h-fold sumset uses exactly h summands, with repetitions allowed. The sum intersection set contains the positive lengths for which this operation commutes with the common intersection.",
+      "hypotheses": "Both sequences of integer sets are asymptotically strictly decreasing, and for every positive index the same integers s and t give the affine image A′_q = sA_q+t. The multiplier excludes 0, 1 and −1.",
+      "reviewer": "site-review-SEkruADrZs64ykpw8uV_KN474nrMI6QSOEAuJLWID2Q",
+      "scope": "The target is exactly Problem 12 for subsets of the integers. Nathanson's Theorem 15 proves invariance with a ring-unit multiplier. The later pinned TrureTuring theorem proves the full positive assertion of Problem 12.",
+      "source_statement": "Melvyn B. Nathanson, arXiv:2604.04781v2, §6, p. 21, Problem 12 immediately after Theorem 15. The relevant definitions are in §1, pp. 1–2, and §2, p. 3."
+    },
+    "dependencies": "The Lean statement uses Mathlib positive naturals, integer operations, indexed set intersections, set images, pointwise set addition, and infinitude. Solution.lean imports a fixed TrureTuring theorem whose type unfolds to the frozen proposition.",
+    "domains": "The domain consists of two functions from positive naturals to sets of integers, two affine parameters in ℤ, and positive natural sum lengths.",
+    "nonvacuity": "Let A_q = {a ∈ ℤ | a ≥ q} and let A′_q be its image under a ↦ 2a+1. Both sequences decrease strictly at every step, satisfy the required affine relation, and have empty common intersections.",
+    "preparer": "site-publication-bbb79c0e272f9ea5d5c033cae5afaf941c9da423",
+    "reviewer": "site-review-SEkruADrZs64ykpw8uV_KN474nrMI6QSOEAuJLWID2Q",
+    "source_sha256": "fd8035813aa8e60750e98e89864ef47ea3ae7f73522f1e7e3104f71af263e358",
+    "target_digest": "fb1ebbc8958c38f1e40920689d6320e87307460e8547cc358f941c28e9b83c7e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melvyn B. Nathanson"
+    ],
+    "locator": "§6, Problem 12, printed p. 21, immediately after Theorem 15.",
+    "path": "README.md",
+    "prior_credit": "Nathanson proves affine invariance for unit multipliers in Theorem 15. TrureTuring contributors prove the full affirmative statement of Problem 12 in D5.S3.Arith.Additive.NathansonProblem12AffineInvariance.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "bbb79c0e272f9ea5d5c033cae5afaf941c9da423",
+    "sha256": "fd8035813aa8e60750e98e89864ef47ea3ae7f73522f1e7e3104f71af263e358"
+  },
+  "source_digest": "fd8035813aa8e60750e98e89864ef47ea3ae7f73522f1e7e3104f71af263e358",
+  "sources": {
+    "README.md": {
+      "sha256": "fd8035813aa8e60750e98e89864ef47ea3ae7f73522f1e7e3104f71af263e358"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Ring.Int.Defs\nimport Mathlib.Data.Set.Lattice.Image\nimport Mathlib.Algebra.Group.Pointwise.Set.Basic\nimport Mathlib.Data.PNat.Basic\nimport Mathlib.Data.Set.Finite.Basic\n\nopen scoped Pointwise\n\n/-- Adjacent inclusion with infinitely many strict decreases. -/\ndef nathansonAsymptoticallyStrictlyDecreasing (A : ℕ+ → Set ℤ) : Prop :=\n  (∀ q : ℕ+, A (q + 1) ⊆ A q) ∧ {q : ℕ+ | A q ≠ A (q + 1)}.Infinite\n\n/-- Positive lengths at which taking the iterated sumset commutes with the intersection. -/\ndef nathansonSumIntersectionSet (A : ℕ+ → Set ℤ) : Set ℕ :=\n  {h : ℕ | 0 < h ∧ h • (⋂ q, A q) = ⋂ q, h • A q}\n\n/-- The affirmative proposition in Nathanson, arXiv:2604.04781v2, Problem 12. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A A' : ℕ+ → Set ℤ) (s t : ℤ),\n    nathansonAsymptoticallyStrictlyDecreasing A → nathansonAsymptoticallyStrictlyDecreasing A' →\n    (∀ q, A' q = (fun a => s * a + t) '' A q) → s ∉ ({0, 1, -1} : Set ℤ) →\n    nathansonSumIntersectionSet A = nathansonSumIntersectionSet A'\n",
+    "state": "preparing",
+    "target_digest": "fb1ebbc8958c38f1e40920689d6320e87307460e8547cc358f941c28e9b83c7e"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index 1 is the first term. Every set may contain negative elements, and the common intersection can be empty.",
+      "clause": "integer-families",
+      "conclusion": "The equality compares the sum intersection sets of the very sequences quantified by these binders.",
+      "definitions": "The source convention ℕ = {1, 2, 3, …} is represented by ℕ+. Values in Set ℤ represent arbitrary subsets of the additive group of integers.",
+      "dependencies": "Mathlib.Data.PNat.Basic provides ℕ+ and Mathlib's integer and set types provide the codomain and integer parameters.",
+      "hypotheses": "The two functions are constrained by the separate decrease and affine-image premises. The source assumes no finiteness of the sets.",
+      "nonvacuity": "For q ≥ 1 take A_q = {a ∈ ℤ | a ≥ q} and A′_q = {2a + 1 | a ∈ A_q}. Both are sequences of integer sets with one strict decrease at every step.",
+      "quantifiers": "The outer binders range over both sequences of integer subsets and both integer parameters. Each sequence is defined at every positive integer.",
+      "scope_and_credit": "Nathanson specifies the integer sequences in Problem 12 on p. 21 and the positive-integer convention in §1 on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For h = 1 the pointwise sumset is the original set. For positive h the sumset of an empty set is empty.",
+      "clause": "exact-sumsets",
+      "conclusion": "The equation compares the sumset formed from the common intersection with the intersection of all individual sumsets.",
+      "definitions": "Natural scalar multiplication of a pointwise additive set repeats set addition. Its elements are exactly sums of h independently chosen elements of the given set.",
+      "dependencies": "The Pointwise scope and Mathlib.Algebra.Group.Pointwise.Set.Basic give the additive set operation and its natural scalar action.",
+      "hypotheses": "The enclosing predicate requires 0 < h. Each summand must lie in the specified set and the same element may occur several times.",
+      "nonvacuity": "For example, the two-fold sumset of {3} contains 6 by choosing 3 twice, so the operation represents repeated choices even for a singleton.",
+      "quantifiers": "For each tested h the same positive length is used for the common intersection and for each individual term of the family.",
+      "scope_and_credit": "The h-fold sumset is defined by Nathanson in §1 on p. 1. The frozen expression specializes that operation to subsets of ℤ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is outside the spectrum because of the explicit positivity test. The equality at length one holds even when the common intersection is empty.",
+      "clause": "sum-intersection-set",
+      "conclusion": "Set equality in the target therefore compares all qualifying lengths of the two families through the same criterion.",
+      "definitions": "The predicate records exactly those lengths where applying the sumset operation to the common intersection gives the intersection of the length-h sumsets.",
+      "dependencies": "Lean's Set.iInter supplies intersections over the nonempty index type ℕ+. Pointwise natural scalar multiplication supplies both sumset expressions.",
+      "hypotheses": "The condition 0 < h implements the positive convention of §1. The common set is computed from the sequence and may be empty.",
+      "nonvacuity": "For A_q = {a ∈ ℤ | |a| ≥ q}, the common intersection is empty and each two-fold sumset is ℤ. Thus length one belongs to the spectrum and length two does not.",
+      "quantifiers": "Membership is tested for every natural h representing a positive sum length, and each indexed intersection ranges over all q in ℕ+.",
+      "scope_and_credit": "The spectrum formula is Nathanson's definition in §1 on pp. 1–2. The Lean carrier Set ℕ implements the same positive lengths via its membership predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A sequence with finitely many strict steps is eventually constant and fails the second conjunct. A sequence with infinitely many strict steps may have a nonempty common intersection.",
+      "clause": "asymptotic-strict-decrease",
+      "conclusion": "The two decreases serve as hypotheses of the positive assertion about equality of spectra.",
+      "definitions": "Under adjacent inclusion, inequality of adjacent sets is equivalent to strict containment. The same definition is instantiated for A and A′ in the target.",
+      "dependencies": "Positive-natural successor supplies the next index and Mathlib.Data.Set.Finite.Basic supplies Set.Infinite on the set of strict steps.",
+      "hypotheses": "Both sequences satisfy the predicate, as required in Problem 12. Infinitely many strict steps can coexist with repeated terms at other steps.",
+      "nonvacuity": "The tails A_q = {a ∈ ℤ | a ≥ q} lose the integer q at step q. Any injective affine image of these tails has the same strict-step property.",
+      "quantifiers": "The first conjunct requires inclusion for each adjacent pair. The second states infinitude of the subset of positive indices with unequal adjacent terms.",
+      "scope_and_credit": "Nathanson gives the definition in §2 on p. 3 and requires it of both sequences in Problem 12. The later proof derives the assertion using injectivity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multipliers 2 and −2 are allowed, as is t = 0. Multipliers 0, 1 and −1 are excluded by the source premise.",
+      "clause": "uniform-affine-image",
+      "conclusion": "The target affirms invariance for the primed sequence that is the term-by-term image of the unprimed sequence under the fixed map.",
+      "definitions": "The expression using double apostrophes is Set.image under the function a ↦ s*a+t. Section 6 defines the same affine notation for subsets before Problem 12.",
+      "dependencies": "Mathlib's integer multiplication and addition and Lean's Set.image interpret the exact affine formula. The integer set literal implements the multiplier exclusion.",
+      "hypotheses": "Both parameters are integers, t is unrestricted, and exactly the three listed values of s are excluded. The image condition is imposed for each q.",
+      "nonvacuity": "With s = 2 and t = 1, the tails {a ∈ ℤ | a ≥ q} map to odd integers at least 2q + 1. Each mapped step remains strict.",
+      "quantifiers": "The parameters s and t are bound outside the universal index q. The target concludes the equality for any witness pair satisfying both premises, which is equivalent to the source implication from existence of such a pair.",
+      "scope_and_credit": "Problem 12 on p. 21 fixes the nonunit case. Theorem 15 on the same page proves the corresponding unit-multiplier assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one satisfies the defining identity on both sides. The target also applies when the common intersection is empty, and it tests all positive h.",
+      "clause": "affirmative-equality",
+      "conclusion": "The final proposition is full equality of sets, expressing an affirmative answer to the original question and including both membership directions.",
+      "definitions": "Both operands use the same nathansonSumIntersectionSet definition, with the original family on the left and the affine-image family on the right.",
+      "dependencies": "The frozen conclusion depends on the two local mathematical definitions and Mathlib's set operations. The proof file separately cites TrureTuring's result with the same definition bodies.",
+      "hypotheses": "The conclusion follows from both decrease premises, the uniform image premise, and the exact integer multiplier exclusion printed by Nathanson.",
+      "nonvacuity": "The tail sequences with s = 2 and t = 1 meet the premises. The injective map x ↦ sx+ht transports both sets whose equality is tested at each h.",
+      "quantifiers": "The final equality follows under the full universal telescope for the two sequences and the admissible integer parameters. It equates membership at every natural length.",
+      "scope_and_credit": "Nathanson posed Problem 12 in arXiv:2604.04781v2. The fixed TrureTuring result proves the affirmative proposition, and its Blueprint names this problem as the resolved claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1ecdc4d4ee9f4d04d70ccd59d71fbea052d844849543cc58d0b0cae1d2b265d4",
+  "repository": "lean4human/L4H-20261209-085052-F110-NathansonProblem12AffineInvariance",
+  "reviewer_operation": "site-review-SEkruADrZs64ykpw8uV_KN474nrMI6QSOEAuJLWID2Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived 21-page arXiv v2 PDF defines positive integers and exact h-fold sums on p. 1, the spectrum by an intersection equality on p. 2, and asymptotically strict decrease on p. 3. Problem 12 on p. 21 supplies the integer sequence domain, both decrease hypotheses, a single pair of integer affine parameters at all positive indices, the three excluded multipliers, and the question of equality. The six literal README and Target anchors account for these obligations. Since the conclusion depends only on the two sequences, assuming an existential pair of witnesses is equivalent to universally testing any pair satisfying the affine premises. The paper states Theorem 15 for unit multipliers and then poses the nonunit question. The pinned TrureTuring declaration supplies the affirmative answer and retains the complete telescope.",
+  "source_digest": "fd8035813aa8e60750e98e89864ef47ea3ae7f73522f1e7e3104f71af263e358",
+  "target_id": "proposition"
+}
