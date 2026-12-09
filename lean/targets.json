@@ -24,6 +24,30 @@
           "value": "此题考察逐项施加带有非单位整数乘子的仿射变换后，迭代和集与序列交集可交换的正整数长度是否保持不变。紧接在本题之前的定理涵盖整数中的单位乘子 1 和 −1。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive indexing begins at one, positive lengths omit zero, and length one is always in the spectrum. Both empty and nonempty common intersections are covered. Both signs of multiplier are admitted subject to the three exclusions.",
+        "correspondence": {
+          "conclusion": "The complete sum intersection sets H(A_q) and H(A′_q) coincide, which answers the yes-or-no question affirmatively.",
+          "correspondence": "Positive indices use ℕ+ and the positive spectrum uses Set ℕ guarded by 0 < h. The two parts of strict decrease use adjacent inclusion and infinitely many unequal steps. The universal witness-pair formulation is equivalent to the source implication from existence of one pair.",
+          "definitions": "The h-fold sumset uses exactly h summands, with repetitions allowed. The sum intersection set contains the positive lengths for which this operation commutes with the common intersection.",
+          "hypotheses": "Both sequences of integer sets are asymptotically strictly decreasing, and for every positive index the same integers s and t give the affine image A′_q = sA_q+t. The multiplier excludes 0, 1 and −1.",
+          "reviewer": "site-review-SEkruADrZs64ykpw8uV_KN474nrMI6QSOEAuJLWID2Q",
+          "scope": "The target is exactly Problem 12 for subsets of the integers. Nathanson's Theorem 15 proves invariance with a ring-unit multiplier. The later pinned TrureTuring theorem proves the full positive assertion of Problem 12.",
+          "source_statement": "Melvyn B. Nathanson, arXiv:2604.04781v2, §6, p. 21, Problem 12 immediately after Theorem 15. The relevant definitions are in §1, pp. 1–2, and §2, p. 3."
+        },
+        "dependencies": "The Lean statement uses Mathlib positive naturals, integer operations, indexed set intersections, set images, pointwise set addition, and infinitude. Solution.lean imports a fixed TrureTuring theorem whose type unfolds to the frozen proposition.",
+        "domains": "The domain consists of two functions from positive naturals to sets of integers, two affine parameters in ℤ, and positive natural sum lengths.",
+        "evidence": {
+          "audit_sha256": "aca7c181ce55af9f1990673a4a7e28400978ca36d9eaaa73f1efb6be2a5abab4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1ecdc4d4ee9f4d04d70ccd59d71fbea052d844849543cc58d0b0cae1d2b265d4"
+        },
+        "nonvacuity": "Let A_q = {a ∈ ℤ | a ≥ q} and let A′_q be its image under a ↦ 2a+1. Both sequences decrease strictly at every step, satisfy the required affine relation, and have empty common intersections.",
+        "preparer": "site-publication-bbb79c0e272f9ea5d5c033cae5afaf941c9da423",
+        "reviewer": "site-review-SEkruADrZs64ykpw8uV_KN474nrMI6QSOEAuJLWID2Q",
+        "source_sha256": "fd8035813aa8e60750e98e89864ef47ea3ae7f73522f1e7e3104f71af263e358",
+        "target_digest": "fb1ebbc8958c38f1e40920689d6320e87307460e8547cc358f941c28e9b83c7e"
+      },
       "source": {
         "authors": [
           "Melvyn B. Nathanson"
@@ -34,7 +58,7 @@
         "revision": "bbb79c0e272f9ea5d5c033cae5afaf941c9da423",
         "sha256": "fd8035813aa8e60750e98e89864ef47ea3ae7f73522f1e7e3104f71af263e358"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fb1ebbc8958c38f1e40920689d6320e87307460e8547cc358f941c28e9b83c7e"
     }
   }
